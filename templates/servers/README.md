@@ -31,6 +31,10 @@ powershell -ExecutionPolicy Bypass -File .\load-images.ps1
 
 Both stop on a checksum mismatch.
 
+`docker load` moves a tag to the loaded image: a host that already has an image of the same name and tag keeps the old one as
+`<none>`. The `mcp-connector` image of this package is used by `connector.yaml` of the platform bundle; load this package before
+starting the platform with it (`@PLATFORM_PACKAGE@`, step 2).
+
 ## 2. Start a server
 
 In the directory of the server, for example `servers/mcp-server-gitlab/`, fill in its environment file (`mcp-gitlab.env`) as its
